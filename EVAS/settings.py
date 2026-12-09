@@ -17,6 +17,10 @@ from pathlib import Path
 import os
 from pathlib import Path
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'listar_productos'
+LOGOUT_REDIRECT_URL = 'login'
+
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'clave-de-desarrollo-fallback')
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'krok.pythonanywhere.com,localhost,127.0.0.1').split(',')

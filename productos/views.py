@@ -4,11 +4,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Producto
 from .forms import ProductoForm
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def listar_productos(request):
     productos = Producto.objects.all()
     return render(request, 'productos/Listar.html', {'productos': productos})
 
+@login_required
 def crear_producto(request):
     if request.method == 'POST':
         form = ProductoForm(request.POST)
@@ -19,6 +22,7 @@ def crear_producto(request):
         form = ProductoForm()
     return render(request, 'productos/form.html', {'form': form, 'titulo': 'Crear Producto'})
 
+@login_required
 def editar_producto(request, pk):
     producto = get_object_or_404(Producto, pk=pk)
     if request.method == 'POST':
@@ -30,6 +34,7 @@ def editar_producto(request, pk):
         form = ProductoForm(instance=producto)
     return render(request, 'productos/form.html', {'form': form, 'titulo': 'Editar Producto'})
 
+@login_required
 def eliminar_producto(request, pk):
     producto = get_object_or_404(Producto, pk=pk)
     if request.method == 'POST':
