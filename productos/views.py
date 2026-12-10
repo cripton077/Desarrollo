@@ -6,6 +6,9 @@ from .models import Producto
 from .forms import ProductoForm
 from django.contrib.auth.decorators import login_required
 
+
+
+
 @login_required
 def listar_productos(request):
     productos = Producto.objects.all()

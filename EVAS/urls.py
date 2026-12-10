@@ -19,15 +19,17 @@ from django.urls import path
 
 
 from django.urls import path, include  
-
-
 from django.contrib.auth import views as auth_views
+from rest_framework.routers import DefaultRouter
+from productos.api_views import ProductoAPIViewSet
+
+router = DefaultRouter()
+router.register(r"productos", ProductoAPIViewSet, basename="api-productos")
 
 urlpatterns = [
-    path('login/', auth_views.LoginView.as_view(template_name='productos/Login.html'), name='login'),
-    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
-     path('admin/', admin.site.urls),
-        path('', include('productos.urls')),
-    
-
+    path("login/", auth_views.LoginView.as_view(template_name="productos/Login.html"), name="login"),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("admin/", admin.site.urls),
+    path("api/", include(router.urls)),
+    path("", include("productos.urls")),
 ]
