@@ -179,6 +179,11 @@ AUTH_PASSWORD_VALIDATORS = [
 _static_dir = BASE_DIR / "static"
 STATICFILES_DIRS = [_static_dir] if _static_dir.exists() else []
 
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
