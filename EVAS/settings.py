@@ -32,7 +32,6 @@ environ.Env.read_env(ENV_FILE)
 
 
 
-
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'listar_productos'
 LOGOUT_REDIRECT_URL = 'login'
@@ -184,13 +183,9 @@ STATICFILES_DIRS = [_static_dir] if _static_dir.exists() else []
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 
-MAILERS = {}
 
-LOGIN_URL = "login"
 
-LOGIN_REDIRECT_URL = 'listar_productos'
 
-LOGOUT_REDIRECT_URL = "login"
 
 
 # Internationalization
@@ -206,7 +201,7 @@ USE_TZ = True
 
 
 
-SESSION_COOKIE_SECURE = False  
+
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
 
