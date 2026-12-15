@@ -1,2 +1,7 @@
-django>=4.2,<5.0
-sqlparse>=0.4.0
+Django>=6.0,<7.0
+djangorestframework
+django-environ
+django-cors-headers
+whitenoise
+gunicorn
+psycopg[binary]

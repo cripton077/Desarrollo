@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from EVAS.health import healthz
 
 
 from django.urls import path, include  
@@ -31,5 +32,6 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("admin/", admin.site.urls),
     path("api/", include(router.urls)),
+    path("healthz/", healthz, name="healthz"),
     path("", include("productos.urls")),
 ]

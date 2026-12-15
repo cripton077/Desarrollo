@@ -12,33 +12,87 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 
-
+import environ
 
 import os
-from pathlib import Path
+
+
+
+env = environ.Env(
+    DEBUG=(bool, False),
+)
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+ENV_FILE = BASE_DIR / ".env"
+environ.Env.read_env(ENV_FILE)
+
+
+
+
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'listar_productos'
 LOGOUT_REDIRECT_URL = 'login'
 
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'clave-de-desarrollo-fallback')
-DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
-ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'krok.pythonanywhere.com,localhost,127.0.0.1').split(',')
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
-
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-b$l%jmp9d#%*kthmug4p3slp9vb2&+*i&*=poq13i76+r=e!12'
+
+
+SECRET_KEY = env("SECRET_KEY")
+
+# PREORDER
+DEBUG = env.bool("DEBUG", default=False) 
+
+ALLOWED_HOSTS = env.list("ALLOWED_HOSTS",default=[])
+
+CSRF_TRUSTED_ORIGINS = env.list(
+    "CSRF_TRUSTED_ORIGINS",
+    default=[],
+)
+
+CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
+CORS_ALLOW_CREDENTIALS = True
+CORS_URLS_REGEX = r"^/api/"
+
+
+SECURE_PROXY_SSL_HEADER = (
+    "HTTP_X_FORWARDED_PROTO",
+    "https",
+)
+# Cookies solo por HTTPS.
+SECURE_SSL_REDIRECT = env.bool(
+    "SECURE_SSL_REDIRECT",
+    default=True,
+)
+SESSION_COOKIE_SECURE = env.bool(
+    "SESSION_COOKIE_SECURE",
+    default=True,
+)
+CSRF_COOKIE_SECURE = env.bool(
+    "CSRF_COOKIE_SECURE",
+    default=True,
+)
+# HSTS: inicialmente 1 hora para comprobar que todo funcione.
+SECURE_HSTS_SECONDS = env.int(
+    "SECURE_HSTS_SECONDS",
+    default=3600,
+)
+
+
+
+render_host = env("RENDER_EXTERNAL_HOSTNAME", default="")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
 
-ALLOWED_HOSTS = ['krok.pythonanywhere.com', 'localhost', '127.0.0.1']
+
 
 
 # Application definition
@@ -50,17 +104,21 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'productos', 
+    'productos',
+    "corsheaders",
+    "rest_framework",
 ]
 
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
 ROOT_URLCONF = 'EVAS.urls'
@@ -68,7 +126,7 @@ ROOT_URLCONF = 'EVAS.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -83,15 +141,21 @@ TEMPLATES = [
 WSGI_APPLICATION = 'EVAS.wsgi.application'
 
 
+
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+
+
+
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": env.db_url("DATABASE_URL")
 }
+
+
+
 
 
 # Password validation
@@ -111,6 +175,22 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+
+_static_dir = BASE_DIR / "static"
+STATICFILES_DIRS = [_static_dir] if _static_dir.exists() else []
+
+# Email
+# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+
+
+MAILERS = {}
+
+LOGIN_URL = "login"
+
+LOGIN_REDIRECT_URL = 'listar_productos'
+
+LOGOUT_REDIRECT_URL = "login"
 
 
 # Internationalization
