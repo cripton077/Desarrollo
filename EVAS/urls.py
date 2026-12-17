@@ -24,10 +24,24 @@ from django.contrib.auth import views as auth_views
 from rest_framework.routers import DefaultRouter
 from productos.api_views import ProductoAPIViewSet
 
+
+
+from productos.api_views import ProductoAPIViewSet, login_api, logout_api, sesion_api
+
+# dentro de urlpatterns:
+
+
 router = DefaultRouter()
 router.register(r"productos", ProductoAPIViewSet, basename="api-productos")
 
 urlpatterns = [
+    path("api/sesion/", sesion_api, name="api-sesion"),
+    path("api/login/", login_api, name="api-login"),
+    path("api/logout/", logout_api, name="api-logout"),
+    path("api/sesion/login/", login_api, name="api-sesion-login"),
+    path("api/", include(router.urls)),
+    path("api/sesion/logout/", logout_api, name="api-sesion-logout"),
+
     path("login/", auth_views.LoginView.as_view(template_name="productos/Login.html"), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("admin/", admin.site.urls),
