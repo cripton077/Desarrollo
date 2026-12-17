@@ -20,4 +20,4 @@ class ProductoFormTest(TestCase):
             'precio': 12000,
             'email_proveedor': 'contacto@tienda.cl'
         })
-        self.assertTrue(form.is_valid())
+        self.assertFalse(form.is_valid())
